@@ -1,0 +1,1035 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="db33449Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="cantones">
+          <Key>
+            <PropertyRef Name="id_canton" />
+          </Key>
+          <Property Name="id_canton" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="id_provincia" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="cocina_caracteristicas">
+          <Key>
+            <PropertyRef Name="id_cocina" />
+          </Key>
+          <Property Name="id_cocina" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="cocina_interior" Type="bit" />
+          <Property Name="existe_ventilacion" Type="bit" />
+          <Property Name="relacion_directa_dormitorios" Type="bit" />
+          <Property Name="fuente_energia" Type="varchar" MaxLength="50" />
+          <Property Name="observaciones" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="componentes_materiales">
+          <Key>
+            <PropertyRef Name="id_componente" />
+          </Key>
+          <Property Name="id_componente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="ubicacion" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="tipo_componente" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="material" Type="nvarchar(max)" />
+          <Property Name="patologia" Type="nvarchar(max)" />
+          <Property Name="cuantificacion_porcentaje" Type="int" />
+          <Property Name="requiere_intervencion" Type="bit" />
+          <Property Name="notas" Type="nvarchar(max)" />
+          <Property Name="observaciones" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="comunidades">
+          <Key>
+            <PropertyRef Name="id_comunidad" />
+          </Key>
+          <Property Name="id_comunidad" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="id_parroquia" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="datos_comparativos">
+          <Key>
+            <PropertyRef Name="id_comparativo" />
+          </Key>
+          <Property Name="id_comparativo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="sensacion_termica" Type="varchar" MaxLength="50" />
+          <Property Name="confort_vs_abuelos" Type="nvarchar(max)" />
+          <Property Name="material_vivienda_abuelos" Type="nvarchar(max)" />
+          <Property Name="edad_respondente" Type="int" />
+          <Property Name="ropa_viste" Type="nvarchar(max)" />
+          <Property Name="observaciones" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="evaluacion_estructural">
+          <Key>
+            <PropertyRef Name="id_evaluacion" />
+          </Key>
+          <Property Name="id_evaluacion" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="uso_edificacion" Type="varchar" MaxLength="50" />
+          <Property Name="altura_promedio_pisos" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="espesor_promedio_mampuesto" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="posee_planos" Type="bit" />
+          <Property Name="patologias_observaciones" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="fachadas">
+          <Key>
+            <PropertyRef Name="id_fachada" />
+          </Key>
+          <Property Name="id_fachada" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="orientacion" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="area_ventana" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="area_pared" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="wwr" Type="decimal" Precision="27" Scale="13" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="imagenes">
+          <Key>
+            <PropertyRef Name="id_imagen" />
+          </Key>
+          <Property Name="id_imagen" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="tipo_imagen" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ruta_archivo" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="descripcion" Type="nvarchar(max)" />
+          <Property Name="orden" Type="int" />
+          <Property Name="uploaded_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="parroquias">
+          <Key>
+            <PropertyRef Name="id_parroquia" />
+          </Key>
+          <Property Name="id_parroquia" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="id_canton" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="pdfs_generados">
+          <Key>
+            <PropertyRef Name="id_pdf" />
+          </Key>
+          <Property Name="id_pdf" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propiedad" Type="int" Nullable="false" />
+          <Property Name="ruta_archivo" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="fecha_generacion" Type="datetime2" Precision="7" />
+          <Property Name="version" Type="int" />
+          <Property Name="generado_por" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="propiedades">
+          <Key>
+            <PropertyRef Name="id_propiedad" />
+          </Key>
+          <Property Name="id_propiedad" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_propietario" Type="int" Nullable="false" />
+          <Property Name="id_comunidad" Type="int" Nullable="false" />
+          <Property Name="numero_usuarios" Type="int" Nullable="false" />
+          <Property Name="composicion_familiar" Type="nvarchar(max)" />
+          <Property Name="anio_construccion" Type="int" />
+          <Property Name="tenencia_vivienda" Type="varchar" MaxLength="20" />
+          <Property Name="quien_construyo" Type="varchar" MaxLength="30" />
+          <Property Name="numero_pisos" Type="int" />
+          <Property Name="numero_dormitorios" Type="int" />
+          <Property Name="latitud" Type="decimal" Precision="10" Scale="8" />
+          <Property Name="longitud" Type="decimal" Precision="11" Scale="8" />
+          <Property Name="implantacion" Type="varchar" MaxLength="30" />
+          <Property Name="relacion_terreno" Type="varchar" MaxLength="20" />
+          <Property Name="tiene_dren" Type="bit" />
+          <Property Name="area_terreno" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="area_vivienda" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="tiene_electricidad" Type="bit" />
+          <Property Name="tiene_agua_potable" Type="bit" />
+          <Property Name="numero_banios" Type="int" />
+          <Property Name="banio_interior" Type="bit" />
+          <Property Name="tipo_banio_estado" Type="nvarchar(max)" />
+          <Property Name="aguas_servidas" Type="nvarchar(max)" />
+          <Property Name="materiales_predominantes" Type="nvarchar(max)" />
+          <Property Name="estado_conservacion_general" Type="nvarchar(max)" />
+          <Property Name="espesor_paredes_exterior" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="altura_piso_techo" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="tiene_cielo_raso" Type="bit" />
+          <Property Name="observaciones_vivienda" Type="nvarchar(max)" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="propietarios">
+          <Key>
+            <PropertyRef Name="id_propietario" />
+          </Key>
+          <Property Name="id_propietario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="cedula" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="nombres" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="apellidos" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="fecha_nacimiento" Type="date" Nullable="false" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+          <Property Name="updated_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="provincias">
+          <Key>
+            <PropertyRef Name="id_provincia" />
+          </Key>
+          <Property Name="id_provincia" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="region" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK_cantones_provincias">
+          <End Role="provincias" Type="Self.provincias" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="cantones" Type="Self.cantones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="provincias">
+              <PropertyRef Name="id_provincia" />
+            </Principal>
+            <Dependent Role="cantones">
+              <PropertyRef Name="id_provincia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_cocina_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="cocina_caracteristicas" Type="Self.cocina_caracteristicas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="cocina_caracteristicas">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_comparativos_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="datos_comparativos" Type="Self.datos_comparativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="datos_comparativos">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_componentes_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="componentes_materiales" Type="Self.componentes_materiales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="componentes_materiales">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_comunidades_parroquias">
+          <End Role="parroquias" Type="Self.parroquias" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="comunidades" Type="Self.comunidades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="parroquias">
+              <PropertyRef Name="id_parroquia" />
+            </Principal>
+            <Dependent Role="comunidades">
+              <PropertyRef Name="id_parroquia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_evaluacion_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="evaluacion_estructural" Type="Self.evaluacion_estructural" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="evaluacion_estructural">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_fachadas_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="fachadas" Type="Self.fachadas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="fachadas">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_imagenes_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="imagenes" Type="Self.imagenes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="imagenes">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_parroquias_cantones">
+          <End Role="cantones" Type="Self.cantones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="parroquias" Type="Self.parroquias" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cantones">
+              <PropertyRef Name="id_canton" />
+            </Principal>
+            <Dependent Role="parroquias">
+              <PropertyRef Name="id_canton" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pdfs_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="pdfs_generados" Type="Self.pdfs_generados" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="pdfs_generados">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_propiedades_comunidades">
+          <End Role="comunidades" Type="Self.comunidades" Multiplicity="1" />
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="comunidades">
+              <PropertyRef Name="id_comunidad" />
+            </Principal>
+            <Dependent Role="propiedades">
+              <PropertyRef Name="id_comunidad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_propiedades_propietarios">
+          <End Role="propietarios" Type="Self.propietarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propietarios">
+              <PropertyRef Name="id_propietario" />
+            </Principal>
+            <Dependent Role="propiedades">
+              <PropertyRef Name="id_propietario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="db33449ModelStoreContainer">
+          <EntitySet Name="cantones" EntityType="Self.cantones" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="cocina_caracteristicas" EntityType="Self.cocina_caracteristicas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="componentes_materiales" EntityType="Self.componentes_materiales" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="comunidades" EntityType="Self.comunidades" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="datos_comparativos" EntityType="Self.datos_comparativos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="evaluacion_estructural" EntityType="Self.evaluacion_estructural" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="fachadas" EntityType="Self.fachadas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="imagenes" EntityType="Self.imagenes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="parroquias" EntityType="Self.parroquias" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pdfs_generados" EntityType="Self.pdfs_generados" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="propiedades" EntityType="Self.propiedades" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="propietarios" EntityType="Self.propietarios" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="provincias" EntityType="Self.provincias" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_cantones_provincias" Association="Self.FK_cantones_provincias">
+            <End Role="provincias" EntitySet="provincias" />
+            <End Role="cantones" EntitySet="cantones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_cocina_propiedades" Association="Self.FK_cocina_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="cocina_caracteristicas" EntitySet="cocina_caracteristicas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_comparativos_propiedades" Association="Self.FK_comparativos_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="datos_comparativos" EntitySet="datos_comparativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_componentes_propiedades" Association="Self.FK_componentes_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="componentes_materiales" EntitySet="componentes_materiales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_comunidades_parroquias" Association="Self.FK_comunidades_parroquias">
+            <End Role="parroquias" EntitySet="parroquias" />
+            <End Role="comunidades" EntitySet="comunidades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_evaluacion_propiedades" Association="Self.FK_evaluacion_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="evaluacion_estructural" EntitySet="evaluacion_estructural" />
+          </AssociationSet>
+          <AssociationSet Name="FK_fachadas_propiedades" Association="Self.FK_fachadas_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="fachadas" EntitySet="fachadas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_imagenes_propiedades" Association="Self.FK_imagenes_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="imagenes" EntitySet="imagenes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_parroquias_cantones" Association="Self.FK_parroquias_cantones">
+            <End Role="cantones" EntitySet="cantones" />
+            <End Role="parroquias" EntitySet="parroquias" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pdfs_propiedades" Association="Self.FK_pdfs_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="pdfs_generados" EntitySet="pdfs_generados" />
+          </AssociationSet>
+          <AssociationSet Name="FK_propiedades_comunidades" Association="Self.FK_propiedades_comunidades">
+            <End Role="comunidades" EntitySet="comunidades" />
+            <End Role="propiedades" EntitySet="propiedades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_propiedades_propietarios" Association="Self.FK_propiedades_propietarios">
+            <End Role="propietarios" EntitySet="propietarios" />
+            <End Role="propiedades" EntitySet="propiedades" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="db33449Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="cantones">
+          <Key>
+            <PropertyRef Name="id_canton" />
+          </Key>
+          <Property Name="id_canton" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="id_provincia" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="provincias" Relationship="Self.FK_cantones_provincias" FromRole="cantones" ToRole="provincias" />
+          <NavigationProperty Name="parroquias" Relationship="Self.FK_parroquias_cantones" FromRole="cantones" ToRole="parroquias" />
+        </EntityType>
+        <EntityType Name="cocina_caracteristicas">
+          <Key>
+            <PropertyRef Name="id_cocina" />
+          </Key>
+          <Property Name="id_cocina" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="cocina_interior" Type="Boolean" />
+          <Property Name="existe_ventilacion" Type="Boolean" />
+          <Property Name="relacion_directa_dormitorios" Type="Boolean" />
+          <Property Name="fuente_energia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="observaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_cocina_propiedades" FromRole="cocina_caracteristicas" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="componentes_materiales">
+          <Key>
+            <PropertyRef Name="id_componente" />
+          </Key>
+          <Property Name="id_componente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="ubicacion" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="tipo_componente" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="material" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="patologia" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="cuantificacion_porcentaje" Type="Int32" />
+          <Property Name="requiere_intervencion" Type="Boolean" />
+          <Property Name="notas" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="observaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_componentes_propiedades" FromRole="componentes_materiales" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="comunidades">
+          <Key>
+            <PropertyRef Name="id_comunidad" />
+          </Key>
+          <Property Name="id_comunidad" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="id_parroquia" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="parroquias" Relationship="Self.FK_comunidades_parroquias" FromRole="comunidades" ToRole="parroquias" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_propiedades_comunidades" FromRole="comunidades" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="datos_comparativos">
+          <Key>
+            <PropertyRef Name="id_comparativo" />
+          </Key>
+          <Property Name="id_comparativo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="sensacion_termica" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="confort_vs_abuelos" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="material_vivienda_abuelos" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="edad_respondente" Type="Int32" />
+          <Property Name="ropa_viste" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="observaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_comparativos_propiedades" FromRole="datos_comparativos" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="evaluacion_estructural">
+          <Key>
+            <PropertyRef Name="id_evaluacion" />
+          </Key>
+          <Property Name="id_evaluacion" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="uso_edificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="altura_promedio_pisos" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="espesor_promedio_mampuesto" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="posee_planos" Type="Boolean" />
+          <Property Name="patologias_observaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_evaluacion_propiedades" FromRole="evaluacion_estructural" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="fachadas">
+          <Key>
+            <PropertyRef Name="id_fachada" />
+          </Key>
+          <Property Name="id_fachada" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="orientacion" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="area_ventana" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="area_pared" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="wwr" Type="Decimal" Precision="27" Scale="13" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_fachadas_propiedades" FromRole="fachadas" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="imagenes">
+          <Key>
+            <PropertyRef Name="id_imagen" />
+          </Key>
+          <Property Name="id_imagen" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="tipo_imagen" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ruta_archivo" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="orden" Type="Int32" />
+          <Property Name="uploaded_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_imagenes_propiedades" FromRole="imagenes" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="parroquias">
+          <Key>
+            <PropertyRef Name="id_parroquia" />
+          </Key>
+          <Property Name="id_parroquia" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="id_canton" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="cantones" Relationship="Self.FK_parroquias_cantones" FromRole="parroquias" ToRole="cantones" />
+          <NavigationProperty Name="comunidades" Relationship="Self.FK_comunidades_parroquias" FromRole="parroquias" ToRole="comunidades" />
+        </EntityType>
+        <EntityType Name="pdfs_generados">
+          <Key>
+            <PropertyRef Name="id_pdf" />
+          </Key>
+          <Property Name="id_pdf" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" />
+          <Property Name="ruta_archivo" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fecha_generacion" Type="DateTime" Precision="7" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="generado_por" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_pdfs_propiedades" FromRole="pdfs_generados" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="propiedades">
+          <Key>
+            <PropertyRef Name="id_propiedad" />
+          </Key>
+          <Property Name="id_propiedad" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_propietario" Type="Int32" Nullable="false" />
+          <Property Name="id_comunidad" Type="Int32" Nullable="false" />
+          <Property Name="numero_usuarios" Type="Int32" Nullable="false" />
+          <Property Name="composicion_familiar" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="anio_construccion" Type="Int32" />
+          <Property Name="tenencia_vivienda" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="quien_construyo" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="numero_pisos" Type="Int32" />
+          <Property Name="numero_dormitorios" Type="Int32" />
+          <Property Name="latitud" Type="Decimal" Precision="10" Scale="8" />
+          <Property Name="longitud" Type="Decimal" Precision="11" Scale="8" />
+          <Property Name="implantacion" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="relacion_terreno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="tiene_dren" Type="Boolean" />
+          <Property Name="area_terreno" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="area_vivienda" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="tiene_electricidad" Type="Boolean" />
+          <Property Name="tiene_agua_potable" Type="Boolean" />
+          <Property Name="numero_banios" Type="Int32" />
+          <Property Name="banio_interior" Type="Boolean" />
+          <Property Name="tipo_banio_estado" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="aguas_servidas" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="materiales_predominantes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="estado_conservacion_general" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="espesor_paredes_exterior" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="altura_piso_techo" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="tiene_cielo_raso" Type="Boolean" />
+          <Property Name="observaciones_vivienda" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="cocina_caracteristicas" Relationship="Self.FK_cocina_propiedades" FromRole="propiedades" ToRole="cocina_caracteristicas" />
+          <NavigationProperty Name="componentes_materiales" Relationship="Self.FK_componentes_propiedades" FromRole="propiedades" ToRole="componentes_materiales" />
+          <NavigationProperty Name="comunidades" Relationship="Self.FK_propiedades_comunidades" FromRole="propiedades" ToRole="comunidades" />
+          <NavigationProperty Name="datos_comparativos" Relationship="Self.FK_comparativos_propiedades" FromRole="propiedades" ToRole="datos_comparativos" />
+          <NavigationProperty Name="evaluacion_estructural" Relationship="Self.FK_evaluacion_propiedades" FromRole="propiedades" ToRole="evaluacion_estructural" />
+          <NavigationProperty Name="fachadas" Relationship="Self.FK_fachadas_propiedades" FromRole="propiedades" ToRole="fachadas" />
+          <NavigationProperty Name="imagenes" Relationship="Self.FK_imagenes_propiedades" FromRole="propiedades" ToRole="imagenes" />
+          <NavigationProperty Name="pdfs_generados" Relationship="Self.FK_pdfs_propiedades" FromRole="propiedades" ToRole="pdfs_generados" />
+          <NavigationProperty Name="propietarios" Relationship="Self.FK_propiedades_propietarios" FromRole="propiedades" ToRole="propietarios" />
+        </EntityType>
+        <EntityType Name="propietarios">
+          <Key>
+            <PropertyRef Name="id_propietario" />
+          </Key>
+          <Property Name="id_propietario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="cedula" Type="String" MaxLength="13" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="nombres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="apellidos" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="fecha_nacimiento" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <Property Name="updated_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="propiedades" Relationship="Self.FK_propiedades_propietarios" FromRole="propietarios" ToRole="propiedades" />
+        </EntityType>
+        <EntityType Name="provincias">
+          <Key>
+            <PropertyRef Name="id_provincia" />
+          </Key>
+          <Property Name="id_provincia" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="region" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="cantones" Relationship="Self.FK_cantones_provincias" FromRole="provincias" ToRole="cantones" />
+        </EntityType>
+        <Association Name="FK_cantones_provincias">
+          <End Role="provincias" Type="Self.provincias" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="cantones" Type="Self.cantones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="provincias">
+              <PropertyRef Name="id_provincia" />
+            </Principal>
+            <Dependent Role="cantones">
+              <PropertyRef Name="id_provincia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_parroquias_cantones">
+          <End Role="cantones" Type="Self.cantones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="parroquias" Type="Self.parroquias" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cantones">
+              <PropertyRef Name="id_canton" />
+            </Principal>
+            <Dependent Role="parroquias">
+              <PropertyRef Name="id_canton" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_cocina_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="cocina_caracteristicas" Type="Self.cocina_caracteristicas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="cocina_caracteristicas">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_componentes_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="componentes_materiales" Type="Self.componentes_materiales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="componentes_materiales">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_comunidades_parroquias">
+          <End Role="parroquias" Type="Self.parroquias" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="comunidades" Type="Self.comunidades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="parroquias">
+              <PropertyRef Name="id_parroquia" />
+            </Principal>
+            <Dependent Role="comunidades">
+              <PropertyRef Name="id_parroquia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_propiedades_comunidades">
+          <End Role="comunidades" Type="Self.comunidades" Multiplicity="1" />
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="comunidades">
+              <PropertyRef Name="id_comunidad" />
+            </Principal>
+            <Dependent Role="propiedades">
+              <PropertyRef Name="id_comunidad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_comparativos_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="datos_comparativos" Type="Self.datos_comparativos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="datos_comparativos">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_evaluacion_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="evaluacion_estructural" Type="Self.evaluacion_estructural" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="evaluacion_estructural">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_fachadas_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="fachadas" Type="Self.fachadas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="fachadas">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_imagenes_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="imagenes" Type="Self.imagenes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="imagenes">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pdfs_propiedades">
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="pdfs_generados" Type="Self.pdfs_generados" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propiedades">
+              <PropertyRef Name="id_propiedad" />
+            </Principal>
+            <Dependent Role="pdfs_generados">
+              <PropertyRef Name="id_propiedad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_propiedades_propietarios">
+          <End Role="propietarios" Type="Self.propietarios" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="propiedades" Type="Self.propiedades" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="propietarios">
+              <PropertyRef Name="id_propietario" />
+            </Principal>
+            <Dependent Role="propiedades">
+              <PropertyRef Name="id_propietario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="db33449Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="cantones" EntityType="Self.cantones" />
+          <EntitySet Name="cocina_caracteristicas" EntityType="Self.cocina_caracteristicas" />
+          <EntitySet Name="componentes_materiales" EntityType="Self.componentes_materiales" />
+          <EntitySet Name="comunidades" EntityType="Self.comunidades" />
+          <EntitySet Name="datos_comparativos" EntityType="Self.datos_comparativos" />
+          <EntitySet Name="evaluacion_estructural" EntityType="Self.evaluacion_estructural" />
+          <EntitySet Name="fachadas" EntityType="Self.fachadas" />
+          <EntitySet Name="imagenes" EntityType="Self.imagenes" />
+          <EntitySet Name="parroquias" EntityType="Self.parroquias" />
+          <EntitySet Name="pdfs_generados" EntityType="Self.pdfs_generados" />
+          <EntitySet Name="propiedades" EntityType="Self.propiedades" />
+          <EntitySet Name="propietarios" EntityType="Self.propietarios" />
+          <EntitySet Name="provincias" EntityType="Self.provincias" />
+          <AssociationSet Name="FK_cantones_provincias" Association="Self.FK_cantones_provincias">
+            <End Role="provincias" EntitySet="provincias" />
+            <End Role="cantones" EntitySet="cantones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_parroquias_cantones" Association="Self.FK_parroquias_cantones">
+            <End Role="cantones" EntitySet="cantones" />
+            <End Role="parroquias" EntitySet="parroquias" />
+          </AssociationSet>
+          <AssociationSet Name="FK_cocina_propiedades" Association="Self.FK_cocina_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="cocina_caracteristicas" EntitySet="cocina_caracteristicas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_componentes_propiedades" Association="Self.FK_componentes_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="componentes_materiales" EntitySet="componentes_materiales" />
+          </AssociationSet>
+          <AssociationSet Name="FK_comunidades_parroquias" Association="Self.FK_comunidades_parroquias">
+            <End Role="parroquias" EntitySet="parroquias" />
+            <End Role="comunidades" EntitySet="comunidades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_propiedades_comunidades" Association="Self.FK_propiedades_comunidades">
+            <End Role="comunidades" EntitySet="comunidades" />
+            <End Role="propiedades" EntitySet="propiedades" />
+          </AssociationSet>
+          <AssociationSet Name="FK_comparativos_propiedades" Association="Self.FK_comparativos_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="datos_comparativos" EntitySet="datos_comparativos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_evaluacion_propiedades" Association="Self.FK_evaluacion_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="evaluacion_estructural" EntitySet="evaluacion_estructural" />
+          </AssociationSet>
+          <AssociationSet Name="FK_fachadas_propiedades" Association="Self.FK_fachadas_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="fachadas" EntitySet="fachadas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_imagenes_propiedades" Association="Self.FK_imagenes_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="imagenes" EntitySet="imagenes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pdfs_propiedades" Association="Self.FK_pdfs_propiedades">
+            <End Role="propiedades" EntitySet="propiedades" />
+            <End Role="pdfs_generados" EntitySet="pdfs_generados" />
+          </AssociationSet>
+          <AssociationSet Name="FK_propiedades_propietarios" Association="Self.FK_propiedades_propietarios">
+            <End Role="propietarios" EntitySet="propietarios" />
+            <End Role="propiedades" EntitySet="propiedades" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="db33449ModelStoreContainer" CdmEntityContainer="db33449Entities">
+          <EntitySetMapping Name="cantones">
+            <EntityTypeMapping TypeName="db33449Model.cantones">
+              <MappingFragment StoreEntitySet="cantones">
+                <ScalarProperty Name="id_canton" ColumnName="id_canton" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="id_provincia" ColumnName="id_provincia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="cocina_caracteristicas">
+            <EntityTypeMapping TypeName="db33449Model.cocina_caracteristicas">
+              <MappingFragment StoreEntitySet="cocina_caracteristicas">
+                <ScalarProperty Name="id_cocina" ColumnName="id_cocina" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="cocina_interior" ColumnName="cocina_interior" />
+                <ScalarProperty Name="existe_ventilacion" ColumnName="existe_ventilacion" />
+                <ScalarProperty Name="relacion_directa_dormitorios" ColumnName="relacion_directa_dormitorios" />
+                <ScalarProperty Name="fuente_energia" ColumnName="fuente_energia" />
+                <ScalarProperty Name="observaciones" ColumnName="observaciones" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="componentes_materiales">
+            <EntityTypeMapping TypeName="db33449Model.componentes_materiales">
+              <MappingFragment StoreEntitySet="componentes_materiales">
+                <ScalarProperty Name="id_componente" ColumnName="id_componente" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="ubicacion" ColumnName="ubicacion" />
+                <ScalarProperty Name="tipo_componente" ColumnName="tipo_componente" />
+                <ScalarProperty Name="material" ColumnName="material" />
+                <ScalarProperty Name="patologia" ColumnName="patologia" />
+                <ScalarProperty Name="cuantificacion_porcentaje" ColumnName="cuantificacion_porcentaje" />
+                <ScalarProperty Name="requiere_intervencion" ColumnName="requiere_intervencion" />
+                <ScalarProperty Name="notas" ColumnName="notas" />
+                <ScalarProperty Name="observaciones" ColumnName="observaciones" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="comunidades">
+            <EntityTypeMapping TypeName="db33449Model.comunidades">
+              <MappingFragment StoreEntitySet="comunidades">
+                <ScalarProperty Name="id_comunidad" ColumnName="id_comunidad" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="id_parroquia" ColumnName="id_parroquia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="datos_comparativos">
+            <EntityTypeMapping TypeName="db33449Model.datos_comparativos">
+              <MappingFragment StoreEntitySet="datos_comparativos">
+                <ScalarProperty Name="id_comparativo" ColumnName="id_comparativo" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="sensacion_termica" ColumnName="sensacion_termica" />
+                <ScalarProperty Name="confort_vs_abuelos" ColumnName="confort_vs_abuelos" />
+                <ScalarProperty Name="material_vivienda_abuelos" ColumnName="material_vivienda_abuelos" />
+                <ScalarProperty Name="edad_respondente" ColumnName="edad_respondente" />
+                <ScalarProperty Name="ropa_viste" ColumnName="ropa_viste" />
+                <ScalarProperty Name="observaciones" ColumnName="observaciones" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="evaluacion_estructural">
+            <EntityTypeMapping TypeName="db33449Model.evaluacion_estructural">
+              <MappingFragment StoreEntitySet="evaluacion_estructural">
+                <ScalarProperty Name="id_evaluacion" ColumnName="id_evaluacion" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="uso_edificacion" ColumnName="uso_edificacion" />
+                <ScalarProperty Name="altura_promedio_pisos" ColumnName="altura_promedio_pisos" />
+                <ScalarProperty Name="espesor_promedio_mampuesto" ColumnName="espesor_promedio_mampuesto" />
+                <ScalarProperty Name="posee_planos" ColumnName="posee_planos" />
+                <ScalarProperty Name="patologias_observaciones" ColumnName="patologias_observaciones" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="fachadas">
+            <EntityTypeMapping TypeName="db33449Model.fachadas">
+              <MappingFragment StoreEntitySet="fachadas">
+                <ScalarProperty Name="id_fachada" ColumnName="id_fachada" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="orientacion" ColumnName="orientacion" />
+                <ScalarProperty Name="area_ventana" ColumnName="area_ventana" />
+                <ScalarProperty Name="area_pared" ColumnName="area_pared" />
+                <ScalarProperty Name="wwr" ColumnName="wwr" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="imagenes">
+            <EntityTypeMapping TypeName="db33449Model.imagenes">
+              <MappingFragment StoreEntitySet="imagenes">
+                <ScalarProperty Name="id_imagen" ColumnName="id_imagen" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="tipo_imagen" ColumnName="tipo_imagen" />
+                <ScalarProperty Name="ruta_archivo" ColumnName="ruta_archivo" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="orden" ColumnName="orden" />
+                <ScalarProperty Name="uploaded_at" ColumnName="uploaded_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="parroquias">
+            <EntityTypeMapping TypeName="db33449Model.parroquias">
+              <MappingFragment StoreEntitySet="parroquias">
+                <ScalarProperty Name="id_parroquia" ColumnName="id_parroquia" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="id_canton" ColumnName="id_canton" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pdfs_generados">
+            <EntityTypeMapping TypeName="db33449Model.pdfs_generados">
+              <MappingFragment StoreEntitySet="pdfs_generados">
+                <ScalarProperty Name="id_pdf" ColumnName="id_pdf" />
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="ruta_archivo" ColumnName="ruta_archivo" />
+                <ScalarProperty Name="fecha_generacion" ColumnName="fecha_generacion" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="generado_por" ColumnName="generado_por" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="propiedades">
+            <EntityTypeMapping TypeName="db33449Model.propiedades">
+              <MappingFragment StoreEntitySet="propiedades">
+                <ScalarProperty Name="id_propiedad" ColumnName="id_propiedad" />
+                <ScalarProperty Name="id_propietario" ColumnName="id_propietario" />
+                <ScalarProperty Name="id_comunidad" ColumnName="id_comunidad" />
+                <ScalarProperty Name="numero_usuarios" ColumnName="numero_usuarios" />
+                <ScalarProperty Name="composicion_familiar" ColumnName="composicion_familiar" />
+                <ScalarProperty Name="anio_construccion" ColumnName="anio_construccion" />
+                <ScalarProperty Name="tenencia_vivienda" ColumnName="tenencia_vivienda" />
+                <ScalarProperty Name="quien_construyo" ColumnName="quien_construyo" />
+                <ScalarProperty Name="numero_pisos" ColumnName="numero_pisos" />
+                <ScalarProperty Name="numero_dormitorios" ColumnName="numero_dormitorios" />
+                <ScalarProperty Name="latitud" ColumnName="latitud" />
+                <ScalarProperty Name="longitud" ColumnName="longitud" />
+                <ScalarProperty Name="implantacion" ColumnName="implantacion" />
+                <ScalarProperty Name="relacion_terreno" ColumnName="relacion_terreno" />
+                <ScalarProperty Name="tiene_dren" ColumnName="tiene_dren" />
+                <ScalarProperty Name="area_terreno" ColumnName="area_terreno" />
+                <ScalarProperty Name="area_vivienda" ColumnName="area_vivienda" />
+                <ScalarProperty Name="tiene_electricidad" ColumnName="tiene_electricidad" />
+                <ScalarProperty Name="tiene_agua_potable" ColumnName="tiene_agua_potable" />
+                <ScalarProperty Name="numero_banios" ColumnName="numero_banios" />
+                <ScalarProperty Name="banio_interior" ColumnName="banio_interior" />
+                <ScalarProperty Name="tipo_banio_estado" ColumnName="tipo_banio_estado" />
+                <ScalarProperty Name="aguas_servidas" ColumnName="aguas_servidas" />
+                <ScalarProperty Name="materiales_predominantes" ColumnName="materiales_predominantes" />
+                <ScalarProperty Name="estado_conservacion_general" ColumnName="estado_conservacion_general" />
+                <ScalarProperty Name="espesor_paredes_exterior" ColumnName="espesor_paredes_exterior" />
+                <ScalarProperty Name="altura_piso_techo" ColumnName="altura_piso_techo" />
+                <ScalarProperty Name="tiene_cielo_raso" ColumnName="tiene_cielo_raso" />
+                <ScalarProperty Name="observaciones_vivienda" ColumnName="observaciones_vivienda" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="propietarios">
+            <EntityTypeMapping TypeName="db33449Model.propietarios">
+              <MappingFragment StoreEntitySet="propietarios">
+                <ScalarProperty Name="id_propietario" ColumnName="id_propietario" />
+                <ScalarProperty Name="cedula" ColumnName="cedula" />
+                <ScalarProperty Name="nombres" ColumnName="nombres" />
+                <ScalarProperty Name="apellidos" ColumnName="apellidos" />
+                <ScalarProperty Name="fecha_nacimiento" ColumnName="fecha_nacimiento" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="updated_at" ColumnName="updated_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="provincias">
+            <EntityTypeMapping TypeName="db33449Model.provincias">
+              <MappingFragment StoreEntitySet="provincias">
+                <ScalarProperty Name="id_provincia" ColumnName="id_provincia" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="region" ColumnName="region" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
